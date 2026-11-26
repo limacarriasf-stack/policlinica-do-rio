@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policlínica do Rio | Cuidado e Saúde</title>
+<meta name="description" content="Policlínica do Rio em Bonsucesso. Consultas e especialidades médicas. Entre em contato e agende seu atendimento.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#123D69;
+  --dark:#102B46;
+  --cyan:#20B8B2;
+  --light:#F3F8FC;
+  --text:#53677A;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  overflow-x:hidden;
+}
+a {text-decoration:none;color:inherit}
+.container {width:90%;max-width:1180px;margin:auto}
+
+header {
+  height:82px;
+  display:flex;
+  align-items:center;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 20px #102b4610;
+}
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {
+  font-family:Manrope,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  color:var(--blue);
+}
+.logo span {color:var(--cyan)}
+nav {display:flex;align-items:center;gap:30px}
+nav a {font-size:14px;font-weight:600;color:#53677A}
+nav a:hover {color:var(--cyan)}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--cyan);
+  color:white;
+  padding:15px 23px;
+  border-radius:9px;
+  font-weight:700;
+  transition:.3s;
+}
+.btn:hover {transform:translateY(-3px);background:#159d98}
+.menu {display:none;font-size:28px;cursor:pointer}
+
+.hero {
+  background:linear-gradient(110deg,#102B46 0%,#164E76 65%,#167F91 100%);
+  color:white;
+  padding:105px 0 110px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-content {
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:55px;
+}
+.tag {
+  display:inline-block;
+  color:#8FE9E1;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:1.4px;
+  margin-bottom:22px;
+}
+.hero h1 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(38px,5vw,60px);
+  line-height:1.12;
+  margin-bottom:24px;
+}
+.hero h1 span {color:#69DDD3}
+.hero p {
+  color:#D5E5F1;
+  line-height:1.8;
+  font-size:17px;
+  max-width:520px;
+  margin-bottom:32px;
+}
+.hero-image {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:25px;
+  box-shadow:0 25px 70px #061c3066;
+}
+.hero-buttons {display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline {
+  border:1px solid #ffffff70;
+  padding:14px 23px;
+  border-radius:9px;
+  font-weight:700;
+}
+.btn-outline:hover {background:#ffffff18}
+
+.info-strip {
+  background:white;
+  padding:27px 0;
+  box-shadow:0 10px 40px #102b460b;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.info-item {
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.info-icon {
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  background:#E5F8F6;
+  border-radius:13px;
+  font-size:22px;
+}
+.info-item strong {display:block;font-size:14px;margin-bottom:5px}
+.info-item small {color:var(--text)}
+
+section {padding:95px 0}
+.section-title {text-align:center;margin-bottom:48px}
+.section-title span {
+  color:var(--cyan);
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.section-title h2 {
+  font-family:Manrope,sans-serif;
+  font-size:36px;
+  margin:13px 0;
+}
+.section-title p {
+  color:var(--text);
+  line-height:1.7;
+  max-width:620px;
+  margin:auto;
+}
+
+.specialties {background:var(--light)}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.card {
+  background:white;
+  padding:30px;
+  border-radius:17px;
+  border:1px solid #E8EFF5;
+  transition:.3s;
+}
+.card:hover {
+  transform:translateY(-7px);
+  box-shadow:0 18px 40px #123d6915;
+}
+.card-icon {
+  width:55px;height:55px;
+  display:grid;place-items:center;
+  background:#E8F8F6;
+  border-radius:15px;
+  font-size:26px;
+  margin-bottom:22px;
+}
+.card h3 {font-size:19px;margin-bottom:10px}
+.card p {color:var(--text);line-height:1.7;font-size:14px}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+.about-img {
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  border-radius:22px;
+}
+.about-text h2 {
+  font-family:Manrope,sans-serif;
+  font-size:37px;
+  line-height:1.2;
+  margin:15px 0 20px;
+}
+.about-text p {
+  color:var(--text);
+  line-height:1.9;
+  margin-bottom:20px;
+}
+.checks {list-style:none;margin:25px 0}
+.checks li {margin:15px 0;font-weight:600}
+.checks li::before {
+  content:"✓";
+  color:var(--cyan);
+  margin-right:12px;
+  font-weight:900;
+}
+
+.benefits {
+  background:linear-gradient(120deg,#103552,#14577B);
+  color:white;
+}
+.benefits .section-title p {color:#D2E2EF}
+.benefits .section-title h2 {color:white}
+.benefit-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+}
+.benefit {text-align:center;padding:15px}
+.benefit div {font-size:36px;margin-bottom:17px}
+.benefit h3 {margin-bottom:12px}
+.benefit p {color:#C8DCEB;line-height:1.7;font-size:14px}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+}
+.contact-box {
+  background:var(--light);
+  padding:35px;
+  border-radius:20px;
+}
+.contact-box h3 {font-size:24px;margin-bottom:25px}
+.contact-line {
+  padding:17px 0;
+  border-bottom:1px solid #DCE6ED;
+  line-height:1.8;
+}
+.contact-line strong {display:block}
+.map {
+  width:100%;
+  height:360px;
+  border:0;
+  border-radius:20px;
+}
+
+.final-cta {
+  text-align:center;
+  background:#EAF8F7;
+  padding:75px 20px;
+}
+.final-cta h2 {
+  font-family:Manrope,sans-serif;
+  font-size:35px;
+  margin-bottom:15px;
+}
+.final-cta p {color:var(--text);margin-bottom:27px}
+
+footer {
+  background:#102B46;
+  color:white;
+  padding:55px 0 25px;
+}
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+  padding-bottom:35px;
+}
+footer p {color:#C3D2DF;line-height:1.8}
+.copyright {
+  border-top:1px solid #ffffff20;
+  padding-top:22px;
+  color:#A9BDCC;
+  font-size:13px;
+}
+
+.whatsapp {
+  position:fixed;
+  bottom:24px;
+  right:23px;
+  z-index:200;
+  background:#20C66B;
+  color:white;
+  width:62px;height:62px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  font-size:30px;
+  box-shadow:0 8px 25px #0003;
+}
+
+@media(max-width:800px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:82px;left:0;
+    width:100%;
+    padding:25px;
+    background:white;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav.active {display:flex}
+  .menu {display:block}
+  .hero {padding:70px 0}
+  .hero-content,.about-grid,.contact-grid {grid-template-columns:1fr}
+  .hero-image {height:300px}
+  .info-grid {grid-template-columns:1fr}
+  .cards {grid-template-columns:1fr 1fr}
+  .benefit-grid {grid-template-columns:1fr}
+  section {padding:70px 0}
+}
+@media(max-width:520px) {
+  .cards {grid-template-columns:1fr}
+  .hero h1 {font-size:39px}
+  .section-title h2,.about-text h2 {font-size:29px}
+  .final-cta h2 {font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+  <a href="#" class="logo">POLICLÍNICA <span>DO RIO</span></a>
+  <div class="menu" onclick="document.querySelector('nav').classList.toggle('active')">☰</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#sobre">Sobre nós</a>
+    <a href="#contato">Contato</a>
+    <a class="btn" href="https://wa.me/5521973255508">Agendar consulta</a>
+  </nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="container hero-content">
+  <div>
+    <span class="tag">SAÚDE • CUIDADO • CONFIANÇA</span>
+    <h1>Sua saúde merece <span>atenção especial.</span></h1>
+    <p>Atendimento médico em Bonsucesso, com diferentes especialidades para cuidar de você e de toda a sua família.</p>
+    <div class="hero-buttons">
+      <a class="btn" href="https://wa.me/5521973255508?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta.">Agendar pelo WhatsApp</a>
+      <a class="btn-outline" href="#especialidades">Conheça nossos serviços</a>
+    </div>
+  </div>
+  <img class="hero-image"
+  src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85"
+  alt="Atendimento médico profissional">
+</div>
+</section>
+
+<div class="info-strip">
+<div class="container info-grid">
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div><strong>Localização</strong><small>Bonsucesso, Rio de Janeiro</small></div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🩺</div>
+    <div><strong>Diversas especialidades</strong><small>Cuidados para toda a família</small></div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">💬</div>
+    <div><strong>Agendamento fácil</strong><small>Entre em contato pelo WhatsApp</small></div>
+  </div>
+</div>
+</div>
+
+<section class="specialties" id="especialidades">
+<div class="container">
+  <div class="section-title">
+    <span>NOSSAS ESPECIALIDADES</span>
+    <h2>Cuidado completo para você</h2>
+    <p>Conheça algumas das áreas de atendimento divulgadas pela Policlínica do Rio.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">❤️</div><h3>Cardiologia</h3><p>Acompanhamento e cuidados com a saúde do coração.</p></div>
+    <div class="card"><div class="card-icon">🌷</div><h3>Ginecologia</h3><p>Atenção à saúde e ao bem-estar da mulher.</p></div>
+    <div class="card"><div class="card-icon">👶</div><h3>Pediatria</h3><p>Cuidados médicos para crianças e adolescentes.</p></div>
+    <div class="card"><div class="card-icon">🦴</div><h3>Ortopedia</h3><p>Avaliação de ossos, articulações e músculos.</p></div>
+    <div class="card"><div class="card-icon">🧠</div><h3>Neurologia</h3><p>Atenção especializada à saúde do sistema nervoso.</p></div>
+    <div class="card"><div class="card-icon">🩺</div><h3>Clínica Geral</h3><p>Atendimento médico para diferentes necessidades de saúde.</p></div>
+  </div>
+  <p style="text-align:center;color:#53677A;margin-top:28px;font-size:13px">Consulte a disponibilidade das especialidades e dos profissionais pelo WhatsApp.</p>
+</div>
+</section>
+
+<section id="sobre">
+<div class="container about-grid">
+  <img class="about-img"
+  src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85"
+  alt="Ambiente de clínica médica">
+  <div class="about-text">
+    <span class="tag">SOBRE A CLÍNICA</span>
+    <h2>Um espaço dedicado ao cuidado com você.</h2>
+    <p>A Policlínica do Rio está localizada em Bonsucesso e oferece atendimento em diferentes áreas médicas.</p>
+    <p>Nosso objetivo nesta apresentação é destacar a variedade de atendimentos e facilitar o contato de quem procura informações e agendamentos.</p>
+    <ul class="checks">
+      <li>Diferentes especialidades médicas</li>
+      <li>Localização em Bonsucesso</li>
+      <li>Contato direto para agendamentos</li>
+      <li>Atendimento particular e por planos, conforme disponibilidade</li>
+    </ul>
+    <a class="btn" href="https://wa.me/5521973255508">Fale com nossa equipe</a>
+  </div>
+</div>
+</section>
+
+<section class="benefits">
+<div class="container">
+  <div class="section-title">
+    <span>POLICLÍNICA DO RIO</span>
+    <h2>Praticidade para cuidar da saúde</h2>
+    <p>Informação e facilidade para você encontrar o atendimento que procura.</p>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit"><div>📱</div><h3>Contato direto</h3><p>Entre em contato para consultar horários e disponibilidade.</p></div>
+    <div class="benefit"><div>🏥</div><h3>Diferentes especialidades</h3><p>Consulte as opções de atendimento disponíveis na unidade.</p></div>
+    <div class="benefit"><div>📍</div><h3>Fácil localização</h3><p>Estamos na Rua Cardoso de Morais, em Bonsucesso.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contato">
+<div class="container">
+  <div class="section-title">
+    <span>FALE CONOSCO</span>
+    <h2>Estamos esperando seu contato</h2>
+    <p>Consulte disponibilidade, valores e informações antes de agendar.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-box">
+      <h3>Informações de contato</h3>
+      <div class="contact-line"><strong>📍 Endereço</strong>Rua Cardoso de Morais, 218<br>Bonsucesso – Rio de Janeiro/RJ</div>
+      <div class="contact-line"><strong>📞 Telefone</strong>(21) 3085-0135</div>
+      <div class="contact-line"><strong>💬 WhatsApp</strong>(21) 97325-5508</div>
+      <div class="contact-line"><strong>🕒 Horários divulgados</strong>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 12h</div>
+      <br>
+      <a class="btn" href="https://wa.me/5521973255508">Agendar atendimento</a>
+    </div>
+    <iframe class="map"
+    src="https://maps.google.com/maps?q=Rua%20Cardoso%20de%20Morais%20218%20Bonsucesso%20Rio%20de%20Janeiro&t=&z=16&ie=UTF8&iwloc=&output=embed"
+    loading="lazy" title="Localização da Policlínica do Rio"></iframe>
+  </div>
+</div>
+</section>
+
+<section class="final-cta">
+<h2>Cuide da sua saúde com atenção.</h2>
+<p>Entre em contato com a Policlínica do Rio e consulte os atendimentos disponíveis.</p>
+<a class="btn" href="https://wa.me/5521973255508?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es.">Falar pelo WhatsApp</a>
+</section>
+</main>
+
+<footer>
+<div class="container">
+  <div class="footer-content">
+    <div>
+      <div class="logo" style="color:white;margin-bottom:17px">POLICLÍNICA <span>DO RIO</span></div>
+      <p>Cuidado e atenção à saúde em Bonsucesso, Rio de Janeiro.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:15px">Contato</h3>
+      <p>(21) 3085-0135</p>
+      <p>(21) 97325-5508</p>
+      <p>Rua Cardoso de Morais, 218</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Policlínica do Rio. Todos os direitos reservados.</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5521973255508" aria-label="WhatsApp">◉</a>
+
+</body>
+</html>
